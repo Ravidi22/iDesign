@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "floorPlanId": "fp_sample01wedding300",
-  "projectId": "proj_sample01wedding",
+  "projectId": "proj_sample01wedding0",
   "sourcePdfKey": "fixtures/pdfs/synthetic/wedding-300-tables.pdf",
   "calibration": {
     "pixelsPerMeter": 47.2,
@@ -86,7 +86,7 @@
   ],
   "zones": [
     {
-      "id": "zone_main",
+      "id": "zone_main01",
       "name": { "he": "אזור ראשי", "en": "Main floor" },
       "bounds": { "xM": 2.0, "yM": 4.0, "widthM": 18.0, "depthM": 12.0 }
     }

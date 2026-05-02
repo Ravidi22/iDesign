@@ -17,12 +17,14 @@
     "typecheck": "pnpm -r typecheck",
     "db:migrate": "pnpm --filter @idesign/api db:migrate",
     "db:seed": "pnpm --filter @idesign/api db:seed",
-    "schemas:validate": "ajv validate -s schemas/floor-plan-model.schema.json -d 'fixtures/floor-plans/*.json'",
+    "schemas:validate": "node scripts/validate-schemas.mjs",
     "types:generate": "json-schema-to-typescript schemas/*.schema.json -o packages/shared-types/src/generated.ts"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
+    "ajv": "^8.17.0",
     "ajv-cli": "^5.0.0",
+    "ajv-formats": "^3.0.0",
     "json-schema-to-typescript": "^15.0.0",
     "prettier": "^3.0.0",
     "typescript": "^5.4.0"
