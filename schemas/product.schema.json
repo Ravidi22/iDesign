@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idesign.app/schemas/product.schema.json",
+  "title": "Product",
+  "description": "A catalog item — a physical décor product owned by a designer's workspace.",
+  "type": "object",
+  "required": [
+    "id",
+    "workspaceId",
+    "sku",
+    "name",
+    "category",
+    "layer",
+    "dimensionsCm",
+    "thumbnailKey",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^prod_[a-z0-9]{16,}$"
+    },
+    "workspaceId": {
+      "type": "string",
+      "pattern": "^ws_[a-z0-9]{16,}$"
+    },
+    "sku": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Unique within workspace. Used by the packing list for warehouse picking."
+    },
+    "name": {
+      "type": "object",
+      "required": ["he"],
+      "properties": {
+        "he": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Hebrew display name (required)."
+        },
+        "en": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "English display name (optional, falls back to Hebrew)."
+        }
+      }
+    },
+    "category": {
+      "type": "string",
+      "enum": ["table_decor", "floor", "ceiling", "linen", "lighting", "structural"],
+      "description": "Functional category."
+    },
+    "layer": {
+      "type": "string",
+      "enum": ["tables", "floor", "ceiling"],
+      "description": "Which design layer this item belongs to. Drives where it can be placed in the 2D Studio."
+    },
+    "dimensionsCm": {
+      "type": "object",
+      "required": ["width", "depth", "height"],
+      "properties": {
+        "width": { "type": "number", "minimum": 1, "maximum": 1000 },
+        "depth": { "type": "number", "minimum": 1, "maximum": 1000 },
+        "height": { "type": "number", "minimum": 1, "maximum": 1000 }
+      },
+      "description": "Real-world dimensions in centimeters. Used by the Scaling Engine to render at correct size."
+    },
+    "weightKg": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Optional. Used by packing list for total weight calculation."
+    },
+    "storageZone": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "Optional free-form location, e.g. 'Zone B / Shelf 4'. Used to group packing lists."
+    },
+    "thumbnailKey": {
+      "type": "string",
+      "description": "S3 object key for the product thumbnail image."
+    },
+    "model3dKey": {
+      "type": "string",
+      "description": "Optional GLB/GLTF asset key. Reserved for Phase 5 (3D)."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 40 },
+      "maxItems": 20,
+      "description": "Free-form labels for filtering."
+    },
+    "stockUnits": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional inventory count."
+    },
+    "archivedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Soft-delete timestamp. Null if active."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

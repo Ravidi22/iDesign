@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idesign.app/schemas/placement.schema.json",
+  "title": "Placement",
+  "description": "A single instance of a catalog product placed onto a table (or onto the floor/ceiling layer) within a project.",
+  "type": "object",
+  "required": [
+    "id",
+    "floorPlanId",
+    "productId",
+    "layer",
+    "position",
+    "rotationDeg",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^plc_[a-z0-9]{16,}$"
+    },
+    "floorPlanId": {
+      "type": "string",
+      "pattern": "^fp_[a-z0-9]{16,}$"
+    },
+    "productId": {
+      "type": "string",
+      "pattern": "^prod_[a-z0-9]{16,}$"
+    },
+    "layer": {
+      "type": "string",
+      "enum": ["tables", "floor", "ceiling"]
+    },
+    "tableRef": {
+      "type": "string",
+      "pattern": "^t_[a-z0-9]{6,}$",
+      "description": "Required when layer = tables. ID of the table this item is placed on."
+    },
+    "position": {
+      "type": "object",
+      "required": ["xM", "yM"],
+      "properties": {
+        "xM": { "type": "number", "minimum": 0 },
+        "yM": { "type": "number", "minimum": 0 }
+      },
+      "description": "World coordinates in meters. For table-layer items, position is the item's anchor in world space (typically the item's center)."
+    },
+    "rotationDeg": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 360
+    },
+    "bulkActionId": {
+      "type": "string",
+      "description": "Optional. Groups placements created by a single bulk-apply operation, enabling single-action undo."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

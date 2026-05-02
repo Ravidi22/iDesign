@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "floorPlanId": "fp_sample01wedding300",
+  "projectId": "proj_sample01wedding",
+  "sourcePdfKey": "fixtures/pdfs/synthetic/wedding-300-tables.pdf",
+  "calibration": {
+    "pixelsPerMeter": 47.2,
+    "confidence": 0.94,
+    "source": "title_block"
+  },
+  "venue": {
+    "widthM": 28.4,
+    "depthM": 18.0,
+    "name": {
+      "he": "אולם הדגמה",
+      "en": "Demo Hall"
+    }
+  },
+  "tables": [
+    {
+      "id": "t_001abc",
+      "type": "round",
+      "label": "1",
+      "diameterM": 1.8,
+      "capacity": 10,
+      "position": { "xM": 4.2, "yM": 6.5 },
+      "rotationDeg": 0,
+      "detectionConfidence": 0.97,
+      "userConfirmed": false
+    },
+    {
+      "id": "t_002def",
+      "type": "round",
+      "label": "2",
+      "diameterM": 1.8,
+      "capacity": 10,
+      "position": { "xM": 7.0, "yM": 6.5 },
+      "rotationDeg": 0,
+      "detectionConfidence": 0.96,
+      "userConfirmed": false
+    },
+    {
+      "id": "t_003ghi",
+      "type": "round",
+      "label": "3",
+      "diameterM": 1.8,
+      "capacity": 10,
+      "position": { "xM": 9.8, "yM": 6.5 },
+      "rotationDeg": 0,
+      "detectionConfidence": 0.78,
+      "userConfirmed": false
+    },
+    {
+      "id": "t_004jkl",
+      "type": "knights",
+      "label": "ראש",
+      "widthM": 6.0,
+      "depthM": 1.2,
+      "capacity": 16,
+      "position": { "xM": 14.2, "yM": 2.0 },
+      "rotationDeg": 0,
+      "detectionConfidence": 1.0,
+      "userConfirmed": true
+    },
+    {
+      "id": "t_005mno",
+      "type": "rectangular",
+      "label": "Bar",
+      "widthM": 4.0,
+      "depthM": 1.0,
+      "position": { "xM": 24.0, "yM": 12.0 },
+      "rotationDeg": 90,
+      "detectionConfidence": 0.85,
+      "userConfirmed": false
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "obs_pillar1",
+      "type": "column",
+      "position": { "xM": 14.2, "yM": 9.0 },
+      "widthM": 0.5,
+      "depthM": 0.5,
+      "rotationDeg": 0
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone_main",
+      "name": { "he": "אזור ראשי", "en": "Main floor" },
+      "bounds": { "xM": 2.0, "yM": 4.0, "widthM": 18.0, "depthM": 12.0 }
+    }
+  ],
+  "version": 1,
+  "editedBy": "user_demo01",
+  "createdAt": "2026-05-02T12:00:00Z",
+  "updatedAt": "2026-05-02T12:00:00Z"
+}
