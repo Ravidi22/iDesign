@@ -77,4 +77,8 @@ describe('DETECTION_CONFIDENCE', () => {
   it('warn threshold is 0.70', () => {
     expect(DETECTION_CONFIDENCE.WARN).toBe(0.70);
   });
+
+  it('hide-below threshold is 0.70 (same boundary as warn)', () => {
+    expect(DETECTION_CONFIDENCE.HIDE_BELOW).toBe(0.70);
+  });
 });

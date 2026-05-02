@@ -52,4 +52,6 @@ export const DETECTION_CONFIDENCE = {
   AUTO_ACCEPT: 0.9,
   /** At or above this value (but below AUTO_ACCEPT): yellow halo + confirm affordance. */
   WARN: 0.7,
+  /** Below this value: hidden by default; visible only in the review panel. Numerically equal to WARN — the warn/hide boundary is the same threshold. */
+  HIDE_BELOW: 0.7,
 } as const;
